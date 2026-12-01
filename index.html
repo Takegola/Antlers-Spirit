@@ -214,6 +214,24 @@
                     <p class="text-xs text-gray-500 mt-2">※ボーナスは通常の来場スピリット（1試合2,000）に<b>上乗せ</b>されます。10月分も上の「ホームゲーム来場数」に含めて入力してください。</p>
                     <p id="b-octBonus" class="text-sm text-yellow-800 font-bold mt-1"></p>
                 </div>
+
+                <!-- Spiritプレゼント（対象者全員） -->
+                <div class="p-4 rounded-lg border border-yellow-200 bg-yellow-50">
+                    <p class="text-sm font-bold text-yellow-800">🎁 Spiritプレゼント（対象者全員）</p>
+                    <p class="text-sm text-gray-700 mt-1 mb-3">2026年12月19日（土）までに入会（決済まで）が完了していますか？</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="presentJoin" value="yes" onchange="calcB()" class="peer sr-only" checked>
+                            <span class="block text-center rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600"><span class="block font-bold">12/19までに入会済み</span><span class="block text-xs">+1,000</span></span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="presentJoin" value="no" onchange="calcB()" class="peer sr-only">
+                            <span class="block text-center rounded-md border border-gray-300 bg-white px-2 py-2 text-sm text-gray-700 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600"><span class="block font-bold">12/20以降に入会</span><span class="block text-xs">対象外</span></span>
+                        </label>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">※会員種別を選ぶと反映されます。マイページへの反映は12/25（金）頃の予定です。</p>
+                    <p id="b-presentBonus" class="text-sm text-yellow-800 font-bold mt-1"></p>
+                </div>
             </div>
         </div>
 
@@ -424,6 +442,14 @@
         document.getElementById('b-octBonus').textContent =
             !isMember && octN >= 2 ? '※会員種別を選択すると反映されます（会員限定企画）'
             : octBonus > 0 ? '+' + octBonus.toLocaleString() + 'スピリット' : '';
+
+        // Spiritプレゼント（12/19までに入会完了した全会員に+1,000）
+        const joinedByDeadline = (document.querySelector('input[name="presentJoin"]:checked') || {}).value === 'yes';
+        const presentBonus = (isMember && joinedByDeadline) ? 1000 : 0;
+        total += presentBonus;
+        document.getElementById('b-presentBonus').textContent =
+            !isMember && joinedByDeadline ? '※会員種別を選択すると反映されます'
+            : presentBonus > 0 ? '+1,000スピリット' : '';
 
         updateDisplay('b', total, 200000, 300000);
     }
